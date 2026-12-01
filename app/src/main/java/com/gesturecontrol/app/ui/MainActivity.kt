@@ -163,6 +163,7 @@ fun HomeScreen(onOpenProfile: () -> Unit) {
     val selfieOn = mappings.values.any { it == ActionType.TAKE_SELFIE }
     var editing by remember { mutableStateOf<GestureType?>(null) }
     var pickingApp by remember { mutableStateOf<GestureType?>(null) }
+    var showInstructionDialog by remember { mutableStateOf(false) }
 
     LifecycleResumeEffect(Unit) {
         hasCamera = context.has(Manifest.permission.CAMERA)
@@ -243,6 +244,11 @@ fun HomeScreen(onOpenProfile: () -> Unit) {
                         contentPadding = PaddingValues(vertical = 14.dp, horizontal = 16.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) { Text(if (running) "Zatrzymaj rozpoznawanie" else "Uruchom rozpoznawanie") }
+
+                    OutlinedButton(
+                        onClick = { showInstructionDialog = true },
+                        modifier = Modifier.fillMaxWidth()
+                    ) { Text("Jak włączyć usługę? (Instrukcja)") }
                 }
             }
         }
@@ -314,6 +320,10 @@ fun HomeScreen(onOpenProfile: () -> Unit) {
             onSelect = { repo.setApp(gesture, it.packageName); pickingApp = null },
             onDismiss = { pickingApp = null }
         )
+    }
+
+    if (showInstructionDialog) {
+        InstructionDialog(onDismiss = { showInstructionDialog = false })
     }
 }
 

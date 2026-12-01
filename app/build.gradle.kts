@@ -46,10 +46,12 @@ android {
     // Stały klucz, żeby kolejne wersje instalowały się jako aktualizacja
     signingConfigs {
         getByName("debug") {
-            storeFile = file("gesty-debug.keystore")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
+            if (file("gesty-debug.keystore").exists()) {
+                storeFile = file("gesty-debug.keystore")
+                storePassword = "android"
+                keyAlias = "androiddebugkey"
+                keyPassword = "android"
+            }
         }
         create("release") {
             if (keystoreProps.getProperty("storeFile") != null) {
@@ -57,7 +59,7 @@ android {
                 storePassword = keystoreProps.getProperty("storePassword")
                 keyAlias = keystoreProps.getProperty("keyAlias")
                 keyPassword = keystoreProps.getProperty("keyPassword")
-            } else {
+            } else if (file("gesty-debug.keystore").exists()) {
                 storeFile = file("gesty-debug.keystore")
                 storePassword = "android"
                 keyAlias = "androiddebugkey"
